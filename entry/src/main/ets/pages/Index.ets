@@ -297,6 +297,37 @@ struct Index {
     return reminderState(r, this.currentOdo(), new Date());
   }
 
+  /** 充电量与单价自动算金额；任一未填返回 -1 表示不可计算 */
+  private chargeAmountPreview(): number {
+    const kwh: number = Number(this.fKwh);
+    const price: number = Number(this.fPrice);
+    if (!(kwh > 0) || !(price > 0)) {
+      return -1;
+    }
+    return kwh * price;
+  }
+
+  @Builder
+  amountPreviewRow() {
+    Row({ space: 8 }) {
+      Column({ space: 2 }) {
+        Text('金额 (元)').fontSize(12).fontColor(TEXT2).width('100%')
+        Text('充电量 × 单价，自动计算').fontSize(9.5).fontColor('#A3A9B2').width('100%')
+      }
+      .layoutWeight(1)
+      .alignItems(HorizontalAlign.Start)
+
+      Text(this.chargeAmountPreview() >= 0 ? '¥' + fmtNum(this.chargeAmountPreview(), 2) : '—')
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(this.chargeAmountPreview() >= 0 ? GREEN : '#C2C7CE')
+    }
+    .width('100%')
+    .padding({ left: 12, right: 12, top: 8, bottom: 8 })
+    .backgroundColor(this.chargeAmountPreview() >= 0 ? '#EEF7F0' : '#F7F8FA')
+    .borderRadius(10)
+  }
+
   private async saveCharge(): Promise<void> {
     const odo: number = Number(this.fOdo);
     const kwh: number = Number(this.fKwh);
@@ -1416,8 +1447,17 @@ struct Index {
     Column({ space: 10 }) {
       this.dateRow('日期', 'f')
       this.labeledField('当时里程 (km)', this.fOdo, '如 12500', true, (v: string) => { this.fOdo = v; })
-      this.labeledField('充电量 (kWh)', this.fKwh, '如 42.5', true, (v: string) => { this.fKwh = v; })
-      this.labeledField('单价 (元/kWh)', this.fPrice, '如 1.05', true, (v: string) => { this.fPrice = v; })
+      Row({ space: 10 }) {
+        Column() {
+          this.labeledField('充电量 (kWh)', this.fKwh, '如 42.5', true, (v: string) => { this.fKwh = v; })
+        }.layoutWeight(1)
+        Column() {
+          this.labeledField('单价 (元/kWh)', this.fPrice, '如 1.05', true, (v: string) => { this.fPrice = v; })
+        }.layoutWeight(1)
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Top)
+      this.amountPreviewRow()
       Row({ space: 10 }) {
         Column() {
           this.labeledField('充电前 SOC(%)', this.fSocBefore, '20', true, (v: string) => { this.fSocBefore = v; })
