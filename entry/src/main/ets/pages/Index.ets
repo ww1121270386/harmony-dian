@@ -856,7 +856,7 @@ struct Index {
     Column({ space: 5 }) {
       Text(label).fontSize(12).fontColor(TEXT2).width('100%')
       TextInput({ text: value, placeholder: placeholder })
-        .type(numeric ? InputType.NumberDecimal : InputType.Normal)
+        .type(numeric ? InputType.NUMBER_DECIMAL : InputType.Normal)
         .height(40)
         .backgroundColor('#F7F8FA')
         .borderRadius(10)
