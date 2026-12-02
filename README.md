@@ -1,6 +1,6 @@
 电耗记录鸿蒙版
 电动汽车电耗记录助手，包括新能源汽车年限和里程同时记录。
-鸿蒙版本：https://github.com/ww1121270386/IOS-dian
+IOS版本：https://github.com/ww1121270386/IOS-dian
 <img width="2340" height="2424" alt="Screenshot_2026-12-01T231643" src="https://github.com/user-attachments/assets/6c2e9bb4-7ad0-429d-ba9d-2de9bab63d55" />
 <img width="2340" height="2424" alt="Screenshot_2026-12-01T231646" src="https://github.com/user-attachments/assets/986acfb1-d05a-4ac0-86df-84b5269ad9c6" />
 <img width="2340" height="2424" alt="Screenshot_2026-12-01T231648" src="https://github.com/user-attachments/assets/6cd88704-207a-47a3-a49d-8bdae2e8f25e" />
